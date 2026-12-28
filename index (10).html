@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair o Lesya — наращивание волос и ресниц в Москве</title>
+<style>
+  :root{
+    --deep:#26083f;
+    --violet:#5b1a8c;
+    --fuchsia:#ff2fb9;
+    --fuchsia-soft:#ff6fd0;
+    --lilac:#c86bff;
+    --text:#fdf3fc;
+    --text-dim:#e3c8f2;
+    --card:rgba(255,255,255,.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PT Sans",Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(255,47,185,.45), transparent 60%),
+      radial-gradient(800px 600px at -10% 30%, rgba(91,26,140,.75), transparent 65%),
+      linear-gradient(160deg, #1c0630 0%, #2c0a4e 45%, #4a0f7a 100%);
+    background-attachment:fixed;
+    line-height:1.6;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(28,6,48,.82);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,47,185,.35);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .logo{font-size:22px;font-weight:700;letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--fuchsia-soft),var(--lilac));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+  nav a{text-decoration:none;color:var(--text-dim);padding:4px 2px;transition:color .2s}
+  nav a:hover,nav a:focus-visible{color:var(--fuchsia-soft)}
+  :focus-visible{outline:2px solid var(--fuchsia);outline-offset:3px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.2fr .9fr;gap:44px;align-items:center}
+  .badge{display:inline-block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--fuchsia-soft);border:1px solid rgba(255,47,185,.5);
+    border-radius:999px;padding:6px 16px;margin-bottom:20px}
+  h1{font-size:clamp(34px,5.5vw,52px);line-height:1.15;font-weight:800;margin-bottom:18px}
+  h1 span{background:linear-gradient(90deg,var(--fuchsia),var(--lilac));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:18px;color:var(--text-dim);max-width:34em;margin-bottom:28px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;
+    padding:14px 30px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+  .btn-fuchsia{color:#fff;
+    background:linear-gradient(90deg,var(--fuchsia) 0%,#b026ff 100%);
+    box-shadow:0 8px 28px rgba(255,47,185,.35)}
+  .btn-fuchsia:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,47,185,.5)}
+  .btn-ghost{color:var(--text);border:1.5px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{border-color:var(--fuchsia-soft);color:var(--fuchsia-soft)}
+
+  .photo-slot{
+    aspect-ratio:3/4;border-radius:24px;overflow:hidden;position:relative;
+    background:linear-gradient(140deg,#5b1a8c,#ff2fb9 90%);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    box-shadow:0 18px 50px rgba(0,0,0,.45), 0 0 0 3px rgba(255,47,185,.35);
+  }
+  .photo-slot img{width:100%;height:100%;object-fit:cover}
+  .photo-slot .hint{color:#ffe6f6;font-size:15px;padding:24px;opacity:.9}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+  h2::after{content:"";display:block;width:70px;height:4px;border-radius:2px;
+    background:linear-gradient(90deg,var(--fuchsia),var(--lilac));margin-top:12px}
+  .sub{color:var(--text-dim);max-width:36em;margin-bottom:36px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid rgba(255,47,185,.25);
+    border-radius:20px;padding:26px 24px;
+    transition:transform .25s,border-color .25s,box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--fuchsia);
+    box-shadow:0 14px 34px rgba(255,47,185,.22)}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--text-dim);font-size:15px}
+  .price{display:inline-block;margin-top:16px;font-weight:800;font-size:18px;
+    background:linear-gradient(90deg,var(--fuchsia-soft),var(--lilac));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .cta-band{
+    margin-top:8px;border-radius:24px;padding:40px 32px;text-align:center;
+    background:linear-gradient(120deg,rgba(255,47,185,.28),rgba(176,38,255,.28));
+    border:1px solid rgba(255,47,185,.4);
+  }
+  .cta-band h2::after{margin-left:auto;margin-right:auto}
+  .cta-band p{color:var(--text-dim);margin:14px auto 24px;max-width:30em}
+
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+  .medal{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;
+    background:rgba(255,47,185,.14);border:1px solid rgba(255,47,185,.45);
+    border-radius:14px;padding:12px 18px;margin-bottom:20px}
+  .medal svg{flex:none}
+  .about p{color:var(--text-dim);margin-bottom:14px}
+  .about .strong{color:var(--text)}
+
+  ul.contacts{list-style:none;display:grid;gap:14px;font-size:17px}
+  ul.contacts li{display:flex;gap:12px;align-items:flex-start}
+  ul.contacts svg{flex:none;margin-top:3px}
+  ul.contacts a{color:var(--fuchsia-soft);text-decoration:none;font-weight:700}
+  ul.contacts a:hover{text-decoration:underline}
+  .route{color:var(--text-dim);margin-top:24px;font-size:15px}
+  .note{margin-top:20px;color:var(--fuchsia-soft);font-weight:700}
+
+  footer{border-top:1px solid rgba(255,47,185,.3);padding:26px 0;text-align:center;
+    color:var(--text-dim);font-size:14px}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:1;transform:none}
+  @media (prefers-reduced-motion:no-preference){
+    .reveal.pre{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.pre.on{opacity:1;transform:none}
+  }
+  @media (max-width:820px){
+    .hero,.about{grid-template-columns:1fr}
+    .hero{padding-top:48px}
+    .photo-slot{max-width:420px;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Hair o Lesya</div>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#works">Мои работы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero wrap">
+  <div>
+    <span class="badge">Наращивание волос и ресниц · Москва</span>
+    <h1>Меня зовут <span>Олеся</span></h1>
+    <p class="lead">Наращиваю натуральные и биопротеиновые волосы, ресницы. Призёр международного чемпионата по наращиванию волос. Подберу структуру и цвет под твои волосы.</p>
+    <a class="btn btn-fuchsia" href="https://wa.me/79384499327">Написать в WhatsApp</a>
+  </div>
+  <div class="photo-slot">
+    <!-- Сюда вставь свою фотографию-коллаж: замени весь блок hint на
+         <img src="collage.jpg" alt="Мои работы"> — где collage.jpg — имя файла фото в репозитории -->
+    <div class="hint">Здесь будет фото Олеси 👩‍🦰<br>Файл фото загружается в репозиторий,<br>и ссылка на него вписывается в этот блок</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="wrap">
+  <h2>Услуги и цены</h2>
+  <p class="sub">Натуральные и биопротеиновые волосы, ресницы, коррекция и обучение — всё в одном месте.</p>
+  <div class="grid">
+    <div class="card reveal">
+      <h3>Наращивание волос (натуральные)</h3>
+      <p>Натуральные волосы, от 100 грамм.</p>
+      <span class="price">от 20 000 ₽</span>
+    </div>
+    <div class="card reveal">
+      <h3>Наращивание волос (биопротеиновые)</h3>
+      <p>Биопротеиновые волосы — лёгкие и естественные.</p>
+      <span class="price">от 7 000 ₽</span>
+    </div>
+    <div class="card reveal">
+      <h3>Ресницы</h3>
+      <p>Классика и объёмы, аккуратно и стойко.</p>
+      <span class="price">от 1 500 ₽</span>
+    </div>
+    <div class="card reveal">
+      <h3>Коррекция</h3>
+      <p>Обновление капсул и приведение в порядок.</p>
+      <span class="price">от 3 000 ₽</span>
+    </div>
+    <div class="card reveal">
+      <h3>Снятие</h3>
+      <p>Бережное снятие без вреда своим волосам.</p>
+      <span class="price">от 1 000 ₽</span>
+    </div>
+    <div class="card reveal">
+      <h3>Уход</h3>
+      <p>Уходовые процедуры для волос и ресниц.</p>
+      <span class="price">по запросу</span>
+    </div>
+    <div class="card reveal">
+      <h3>Обучение</h3>
+      <p>Обучаю наращиванию волос и соляции волос — от базы до практики.</p>
+      <span class="price">по запросу</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works" class="wrap">
+  <div class="cta-band reveal">
+    <h2>Мои работы: до и после</h2>
+    <p>Чтобы подобрать структуру и цвет под твои волосы, пришли мне фото волос со спины — я оценю длину и оттенок.</p>
+    <a class="btn btn-fuchsia" href="https://wa.me/79384499327">Прислать фото со спины</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="wrap">
+  <div class="about">
+    <div class="reveal">
+      <span class="medal">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="9" r="6" stroke="#ff2fb9" stroke-width="2"/>
+          <path d="M8.5 14 6 22l6-3 6 3-2.5-8" stroke="#ff2fb9" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        3 место — международный чемпионат по наращиванию волос
+      </span>
+      <h2>Обо мне</h2>
+    </div>
+    <div class="reveal">
+      <p class="strong">Занимаюсь наращиванием волос профессионально: натуральные и биопротеиновые волосы, деликатные методики, естественный результат.</p>
+      <p>Также наращиваю ресницы — классика и объёмы.</p>
+      <p>Обучаю наращиванию волос и соляции волос — расскажу и покажу всё от подбора материала до готовой работы.</p>
+      <p style="margin-top:22px"><a class="btn btn-ghost" href="https://wa.me/79384499327">Записаться на наращивание</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" class="wrap">
+  <h2>Контакты</h2>
+  <p class="sub">Напиши мне — отвечу и подберу удобное время.</p>
+  <ul class="contacts">
+    <li>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 4h4l2 5-3 2c1.5 3 4 5.5 7 7l2-3 5 2v4c0 1-1 2-2 2C10 22 2 14 2 4c0-1 1-2 2-2z" stroke="#ff6fd0" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span>Телефон и WhatsApp: <a href="tel:+79384499327">+7 938 449-93-27</a></span>
+    </li>
+    <li>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3C7 3 3 6.8 3 11.5c0 2.6 1.2 4.9 3.2 6.4L5.5 21l3.4-1.4c1 .3 2 .4 3.1.4 5 0 9-3.8 9-8.5S17 3 12 3z" stroke="#ff6fd0" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span>Быстрая запись: <a href="https://wa.me/79384499327">Написать в WhatsApp</a></span>
+    </li>
+  </ul>
+  <p class="route">🚇 Как добраться: 10 минут пешком от м. Коммунарка; от м. Тёплый Стан и Новомосковская — автобус 992, 10 минут в пути.</p>
+  <p class="note">Перед записью пришли фото волос со спины — подберу структуру и цвет под твои волосы 💕</p>
+</section>
+</main>
+
+<footer>
+  © Hair o Lesya · Наращивание волос и ресниц · Москва
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){
+    el.classList.add('pre');
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
